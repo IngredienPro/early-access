@@ -142,7 +142,7 @@ dialog[open]{animation:dpop .35s cubic-bezier(.2,.9,.3,1.1)}@keyframes dpop{from
 </div>
 <div class="wrap fw"><div class="go"><a class="cta" href="https://www.ingredienpro.com" target="_blank" rel="noopener">Get Early Access</a></div><div class="q"><span>Have queries? Connect with our team</span><a class="wab" href="https://wa.me/919944088529?text=Hello%20IngredienPro%2C%20I%20have%20to%20enquire%20about%20signups." target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3.5A12.4 12.4 0 0 0 5.3 22.2L3.6 28.4l6.4-1.7A12.4 12.4 0 1 0 16 3.5zm0 22.6c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.8 1 1-3.7-.2-.4A10.2 10.2 0 1 1 16 26.1z"/><path fill="#fff" d="M21.6 18.6c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.4 8.4 0 0 1-4.1-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.3c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.2 2.8 6.5 6.5 0 0 0 1.4 3.4 14.7 14.7 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg>Chat on WhatsApp</a></div></div>
 </section>
-<dialog id="d88" aria-labelledby="t88"><div class="dh"><h2 id="t88">All 88 categories</h2><input id="q88" type="search" placeholder="Search categories" aria-label="Search categories"><button class="dx" type="button" id="x88" aria-label="Close">×</button></div><div class="grid88" id="g88"></div></dialog>
+<dialog id="d88" aria-labelledby="t88"><div class="dh"><h2 id="t88">All 88 categories</h2><button class="dx" type="button" id="x88" aria-label="Close">×</button></div><div class="grid88" id="g88"></div></dialog>
 
 
 <script>
@@ -183,8 +183,8 @@ $('#orb').addEventListener('focusin',e=>{const d=e.target.closest('button');if(d
 
 /* all 88 */
 $('#g88').innerHTML=CATS.map((c,i)=>`<div style="animation-delay:${Math.min(i*12,600)}ms">${esc(c)}</div>`).join('');
-const dlg=$('#d88');$('#open88').onclick=()=>{$('#q88').value='';[...$('#g88').children].forEach(x=>x.classList.remove('hide'));dlg.showModal()};$('#x88').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-$('#q88').addEventListener('input',e=>{const q=e.target.value.toLowerCase();[...$('#g88').children].forEach(x=>x.classList.toggle('hide',!!q&&!x.textContent.toLowerCase().includes(q)))});
+const dlg=$('#d88');$('#open88').onclick=()=>{[...$('#g88').children].forEach(x=>x.classList.remove('hide'));dlg.showModal()};$('#x88').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+if($('#q88'))$('#q88').addEventListener('input',e=>{const q=e.target.value.toLowerCase();[...$('#g88').children].forEach(x=>x.classList.toggle('hide',!!q&&!x.textContent.toLowerCase().includes(q)))});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
@@ -212,6 +212,7 @@ $('#q88').addEventListener('input',e=>{const q=e.target.value.toLowerCase();[...
 .top{position:static;background:none!important;backdrop-filter:none;border-bottom:0}
 .orb button{width:6.21cqw;height:6.21cqw;margin:-3.105cqw;font-size:2.645cqw}#lead .lt-s,#lead .lt-s em{font-style:normal}
 .stage{max-width:min(483px,52.9vh)}
+.dh{flex-wrap:nowrap}.dh h2{white-space:nowrap;font-size:clamp(22px,6vw,30px)}
 @keyframes glow{50%{box-shadow:0 0 30px 10px rgba(242,111,33,.7),0 12px 26px rgba(242,111,33,.4)}}
 </style>
 </body>
